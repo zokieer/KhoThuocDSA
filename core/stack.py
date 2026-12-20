@@ -3,20 +3,20 @@ from core.dynamic_array import new_array, append, remove_last
 
 
 def new_stack():
-    pass
+    return new_array()
 
 
 def push(s, x):
-    pass
+    append(s, x)
 
 
 def pop(s):
-    pass
+    return remove_last(s)
 
 
 def top(s):
-    pass
+    return s.data[s.size - 1]
 
 
 def is_empty(s):
-    pass
+    return s.size == 0

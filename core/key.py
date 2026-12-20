@@ -3,14 +3,16 @@ from types import SimpleNamespace as Struct
 
 
 def make_key(expiry, index):
-    pass
+    return Struct(expiry=expiry, index=index)
 
 
 # Hết hạn sớm hơn thì đứng trước. Trùng hạn thì lô nhập trước đứng trước,
 # nên không bao giờ có hai khóa bằng nhau.
 def is_before(a, b):
-    pass
+    if a.expiry != b.expiry:
+        return a.expiry < b.expiry
+    return a.index < b.index
 
 
 def is_same(a, b):
-    pass
+    return a.expiry == b.expiry and a.index == b.index
